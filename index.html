@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotógrafo y videógrafo en Buenos Aires | JM ByShoot</title>
+<meta name="description" content="Fotografía, video y contenido UGC para restaurantes, marcas y eventos en Caballito, Buenos Aires. Mirá proyectos reales y cotizá por WhatsApp.">
+<link rel="canonical" href="https://jmbyshoot.github.io/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0c0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="JM ByShoot">
+<meta property="og:title" content="JM ByShoot — Fotógrafo y videógrafo en Buenos Aires">
+<meta property="og:description" content="Fotos, video y contenido UGC para restaurantes, marcas y eventos. Mirá el portafolio y cotizá por WhatsApp.">
+<meta property="og:url" content="https://jmbyshoot.github.io/">
+<meta property="og:image" content="https://jmbyshoot.github.io/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Plato de Pasta Boom fotografiado por JM ByShoot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JM ByShoot — Fotógrafo y videógrafo en Buenos Aires">
+<meta name="twitter:description" content="Fotos, video y contenido UGC para restaurantes, marcas y eventos.">
+<meta name="twitter:image" content="https://jmbyshoot.github.io/media/og-image.jpg">
+
+<!-- Datos para Google: negocio local de fotografía -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "JM ByShoot",
+  "alternateName": "JM ByShoot Fotografía",
+  "description": "Fotografía, video y contenido UGC para restaurantes, marcas, eventos y retratos en Buenos Aires.",
+  "url": "https://jmbyshoot.github.io/",
+  "image": "https://jmbyshoot.github.io/media/og-image.jpg",
+  "logo": "https://jmbyshoot.github.io/apple-touch-icon.png",
+  "telephone": "+54 9 11 6591-4080",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Caballito",
+    "addressRegion": "Ciudad Autónoma de Buenos Aires",
+    "addressCountry": "AR"
+  },
+  "areaServed": { "@type": "City", "name": "Buenos Aires" },
+  "founder": { "@type": "Person", "name": "José Manuel", "jobTitle": "Fotógrafo y videógrafo" },
+  "sameAs": ["https://www.instagram.com/jm_byshoot/"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Contenido UGC para marcas" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fotografía y video gastronómico y de producto" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cobertura de eventos" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sesiones de retrato y marca personal" } }
+    ]
+  }
+}
+</script>
+
+<link rel="preload" as="image" href="media/hero.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* ====== COLORES (tu marca) ====== */
+:root{
+  --paper:#eeece8;
+  --ink:#0d0c0c;
+  --soft:#6f6a66;
+  --line:#d4d0ca;
+  --accent:#d9a285;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h2.mono{font-weight:400}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Espacio para foto/video mientras no hay archivo */
+.ph{position:relative;background:linear-gradient(135deg,#bdb8b1,#8d8780);overflow:hidden;filter:grayscale(1)}
+.ph::after{content:attr(data-label);position:absolute;inset:auto 10px 10px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.85}
+.ph:has(img,video){background:#1a1818;filter:none}
+.ph:has(img,video)::after{display:none}
+.ph img,.ph video{filter:grayscale(1) contrast(1.08);transition:filter .8s ease}
+/* Al pasar el mouse (o al aparecer en el celular) la foto toma color */
+.ph:hover img,.ph:hover video,.proj:hover img,.proj:hover video,.card:hover img,.card:hover video,.ph.color img,.ph.color video{filter:none}
+
+/* ====== MENÚ FLOTANTE (píldoras) ====== */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50}
+.pill{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:9px 10px 9px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .25s}
+.pill:hover{transform:translateY(-2px)}
+.pill .dot{width:22px;height:22px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.pill .dot i{width:6px;height:6px;border-radius:50%;background:var(--ink);transition:transform .3s}
+.pill:hover .dot i{transform:scale(1.8)}
+.pill.light{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.pill.light .dot{background:var(--ink)}
+.pill.light .dot i{background:var(--accent)}
+
+.menu{position:fixed;inset:0;background:var(--ink);color:var(--paper);z-index:40;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;clip-path:circle(0% at 50% 36px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.menu.open{clip-path:circle(150% at 50% 36px)}
+.menu a{font-size:clamp(44px,9vw,120px);font-weight:800;line-height:1;letter-spacing:-.04em;display:flex;gap:18px;align-items:baseline;opacity:.35;transition:opacity .3s,transform .3s}
+.menu a:hover{opacity:1;transform:translateX(12px)}
+.menu a span{font-family:var(--mono);font-size:13px;font-weight:400;letter-spacing:.1em}
+
+/* ====== HERO ====== */
+.hero{height:100vh;min-height:620px;position:relative;display:grid;place-items:center;overflow:hidden}
+.hero .portrait{position:absolute;left:50%;bottom:0;width:min(46vw,520px);height:82vh;transform:translateX(-50%);border-radius:0;z-index:1}
+.hero h1{position:relative;z-index:2;font-size:clamp(64px,15.5vw,250px);font-weight:800;letter-spacing:-.065em;line-height:.85;white-space:nowrap;mix-blend-mode:difference;color:#fff;will-change:transform}
+.hero .meta{position:absolute;z-index:3;bottom:28px;display:flex;justify-content:space-between;width:100%;padding:0 4vw}
+.hero .meta p{max-width:220px;font-size:11px;line-height:1.6}
+.hero .scroll{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ====== '01 SOBRE MÍ ====== */
+section{position:relative}
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;padding:18vh 4vw 14vh;min-height:110vh}
+.collage{position:relative;height:110vh}
+.collage .ph{position:absolute;will-change:transform}
+.collage .c1{width:34%;aspect-ratio:3/4;top:0;left:6%}
+.collage .c2{width:30%;aspect-ratio:4/3;top:6%;left:56%}
+.collage .c3{width:32%;aspect-ratio:3/4;top:42%;left:38%}
+.collage .c4{width:28%;aspect-ratio:1;top:70%;left:2%}
+.collage .c5{width:24%;aspect-ratio:3/4;top:78%;left:72%}
+.about .txt{position:sticky;top:18vh;align-self:start}
+.num{font-size:clamp(70px,9vw,140px);font-weight:800;letter-spacing:-.06em;line-height:.9}
+.about h2{font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.02em;margin:18px 0 26px}
+.about p{max-width:420px;color:#2c2927;margin-bottom:14px;font-size:16px}
+.about .sig{margin-top:26px;display:flex;gap:26px;color:var(--soft)}
+
+/* ====== '02 SERVICIOS ====== */
+.services{height:420vh}
+.services .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.services .big{font-size:clamp(80px,19vw,320px);font-weight:800;letter-spacing:-.07em;line-height:.8;white-space:nowrap}
+.services .label{position:absolute;top:90px;left:4vw}
+.card{position:absolute;left:50%;top:50%;width:min(640px,88vw);display:grid;grid-template-columns:200px 1fr;gap:22px;padding:16px;background:rgba(238,236,232,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.18);transform:translate(-50%,120vh) rotate(4deg);will-change:transform}
+.card .ph{aspect-ratio:9/16}
+.card h3{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:4px 0 10px}
+.card p{font-size:14px;color:#3a3633}
+.card ul{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.card li{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:7px 0;border-bottom:1px solid var(--line)}
+
+/* ====== '03 PROYECTOS ====== */
+.work{padding:14vh 0 6vh}
+.work .head{padding:0 4vw 8vh;display:flex;justify-content:space-between;align-items:end}
+.proj{position:relative;height:96vh;margin-bottom:3vh;overflow:hidden;display:grid;place-items:center;cursor:pointer}
+.proj .bg{position:absolute;inset:-8% 0;will-change:transform}
+.proj .thumb{position:absolute;width:min(300px,40vw);aspect-ratio:9/16;left:8vw;top:10vh;z-index:1;will-change:transform}
+.proj h3{position:relative;z-index:2;font-size:clamp(60px,14vw,230px);font-weight:800;letter-spacing:-.065em;line-height:.85;color:#fff;mix-blend-mode:difference;text-transform:uppercase;white-space:nowrap}
+.proj .tag{position:absolute;z-index:3;bottom:24px;left:4vw;right:4vw;display:flex;justify-content:space-between;color:#fff}
+
+/* ====== MARCAS ====== */
+.brands{padding:16vh 0 10vh;overflow:hidden}
+.brands .label{padding:0 4vw 6vh}
+.row{display:flex;gap:9vw;width:max-content;animation:slide 32s linear infinite;padding:3vh 0}
+.row.rev{animation-direction:reverse;animation-duration:38s}
+.row span{font-size:clamp(26px,3.4vw,48px);font-weight:600;letter-spacing:-.03em;color:#8d8780;white-space:nowrap}
+.row span:nth-child(3n){font-family:var(--mono);font-weight:500;font-size:clamp(18px,2.2vw,30px)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ====== NÚMEROS ====== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;padding:8vh 4vw 18vh;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(80px,13vw,210px);font-weight:800;letter-spacing:-.07em;line-height:.85}
+.stat .mono{color:var(--soft);display:block;margin-top:14px}
+
+/* ====== CONTACTO ====== */
+.contact{background:var(--ink);color:var(--paper);padding:16vh 4vw 6vh;overflow:hidden}
+.contact .big{font-size:clamp(70px,16vw,260px);font-weight:800;letter-spacing:-.07em;line-height:.82;display:block}
+.contact .big em{font-style:normal;color:var(--accent)}
+.cta{display:inline-flex;align-items:center;gap:14px;margin:7vh 0 12vh;background:var(--paper);color:var(--ink);border-radius:999px;padding:16px 16px 16px 28px;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;transition:transform .3s}
+.cta:hover{transform:scale(1.04)}
+.cta i{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-style:normal}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid #2c2422;padding-top:22px;color:#a99690}
+.foot a:hover{color:var(--paper)}
+
+/* Aparición al hacer scroll */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ====== CELULAR ====== */
+@media (max-width:760px){
+  .hero .portrait{width:78vw;height:68vh}
+  .hero .meta p:nth-child(2){display:none}
+  .about{grid-template-columns:1fr;padding-top:12vh}
+  .about .txt{position:relative;top:0;order:-1}
+  .collage{height:90vh}
+  .card{grid-template-columns:110px 1fr;gap:14px;padding:12px}
+  .card h3{font-size:22px}
+  .proj{height:70vh}
+  .proj .thumb{width:38vw;top:6vh}
+  .stats{grid-template-columns:1fr;gap:6vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ MENÚ ============ -->
+<nav class="nav">
+  <button class="pill" id="menuBtn" aria-expanded="false">Menú <span class="dot"><i></i></span></button>
+  <a class="pill light" href="#contacto">Contacto <span class="dot"><i></i></span></a>
+</nav>
+<div class="menu" id="menu">
+  <a href="#sobre-mi"><span>'01</span>Sobre mí</a>
+  <a href="#servicios"><span>'02</span>Servicios</a>
+  <a href="#proyectos"><span>'03</span>Proyectos</a>
+  <a href="#contacto"><span>'04</span>Contacto</a>
+</div>
+
+<main>
+<!-- ============ PORTADA ============ -->
+<header class="hero">
+  <div class="portrait ph" data-label="Foto de portada">
+    <img src="media/hero.webp" width="1400" height="2100" fetchpriority="high" alt="Fettuccine levantados con pinza sobre la sartén, fotografía gastronómica para Pasta Boom">
+  </div>
+  <h1 id="heroName">jm byshoot<span class="sr-only"> — Fotógrafo y videógrafo en Buenos Aires: fotografía, video y contenido UGC</span></h1>
+  <div class="meta">
+    <p class="mono">Fotografía · Video · UGC</p>
+    <p class="mono">Contenido que hace que tu marca se vea como se siente</p>
+    <p class="mono scroll">Scroll ↓</p>
+  </div>
+</header>
+
+<!-- ============ '01 SOBRE MÍ ============ -->
+<section class="about" id="sobre-mi">
+  <div class="collage">
+    <div class="ph c1" data-speed=".10" data-label="Foto 1"><img src="media/sobre-1.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Chef de Pasta Boom flambeando una horma de queso"></div>
+    <div class="ph c2" data-speed="-.08" data-label="Foto 2"><img src="media/sobre-2.webp" width="1000" height="666" loading="lazy" decoding="async" alt="Foto grupal en una fiesta de cierre de año"></div>
+    <div class="ph c3" data-speed=".18" data-label="Foto 3"><img src="media/sobre-3.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Oradora con micrófono en el taller Voz y Dirección"></div>
+    <div class="ph c4" data-speed="-.05" data-label="Foto 4"><img src="media/detras-camara.webp" width="540" height="960" loading="lazy" decoding="async" alt="Cámara de JM ByShoot en el escritorio de edición, detrás de cámara"></div>
+    <div class="ph c5" data-speed=".12" data-label="Foto 5"><img src="media/sobre-5.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Anfitriona hablando al público en un encuentro de mujeres"></div>
+  </div>
+  <div class="txt">
+    <div class="num rv">'01</div>
+    <h2 class="rv">José Manuel<br>Fotógrafo &amp;<br>videógrafo<br>Caballito, BA</h2>
+    <p class="rv">Hago fotos y videos para locales, emprendimientos, eventos y personas que quieren verse como realmente son: con luz cuidada, movimiento y una historia detrás.</p>
+    <p class="rv">De la cocina de un restaurante a un escenario o una pista de baile: trabajo con equipo profesional, así que tu contenido sale con calidad de producción, pero con la cercanía que funciona en redes.</p>
+    <div class="sig mono rv"><span>@jm_byshoot</span><span>Buenos Aires</span></div>
+  </div>
+</section>
+
+<!-- ============ '02 SERVICIOS ============ -->
+<section class="services" id="servicios">
+  <div class="stick">
+    <span class="label mono">'02 — Servicios</span>
+    <h2 class="big">servicios</h2>
+
+    <article class="card">
+      <div class="ph" data-label="Video UGC 9:16"><video data-src="media/ugc.mp4" poster="media/ugc-poster.webp" muted loop playsinline preload="none"></video></div>
+      <div><span class="mono">01</span><h3>UGC</h3>
+        <p>Videos verticales que se sienten reales: reseñas, unboxing, tutoriales y anuncios con gancho en los primeros 3 segundos.</p>
+        <ul><li>Hooks alternativos</li><li>Subtítulos</li><li>Derechos para ads</li></ul></div>
+    </article>
+    <article class="card">
+      <div class="ph" data-label="Video producto 9:16"><video data-src="media/pasta.mp4" poster="media/pasta-poster.webp" muted loop playsinline preload="none"></video></div>
+      <div><span class="mono">02</span><h3>Producto</h3>
+        <p>Fotografía y video de producto y gastronomía para menús, delivery y redes: platos que se ven tan bien como saben.</p>
+        <ul><li>Foto de menú</li><li>Reels de cocina</li><li>Edición incluida</li></ul></div>
+    </article>
+    <article class="card">
+      <div class="ph" data-label="Video evento 9:16"><video data-src="media/eventos.mp4" poster="media/eventos-poster.webp" muted loop playsinline preload="none"></video></div>
+      <div><span class="mono">03</span><h3>Eventos</h3>
+        <p>Cobertura de fiestas de fin de año, encuentros, talleres y conferencias, con reels de resumen listos para publicar.</p>
+        <ul><li>Foto + video</li><li>Reel resumen</li><li>Entrega rápida</li></ul></div>
+    </article>
+    <article class="card">
+      <div class="ph" data-label="Retrato"><img src="media/retrato.webp" width="700" height="1050" loading="lazy" decoding="async" alt="Retrato masculino en blanco y negro con luz lateral"></div>
+      <div><span class="mono">04</span><h3>Retrato</h3>
+        <p>Sesiones de marca personal para emprendedores y creadores. Paquetes Esencial, Signature e Icónico.</p>
+        <ul><li>Esencial</li><li>Signature</li><li>Icónico</li></ul></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ '03 PROYECTOS ============ -->
+<!-- Para enlazar cada proyecto a su reel, cambia el href de cada <a class="proj">. -->
+<section class="work" id="proyectos">
+  <div class="head"><div class="num rv">'03</div><h2 class="mono rv">Proyectos seleccionados</h2></div>
+
+  <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
+    <div class="bg ph" data-label="Pasta Boom"><img src="media/proyecto-1.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Sándwich con papas fritas de Pasta Boom sobre mesa amarilla, fotografía gastronómica"></div>
+    <div class="thumb ph" data-label="Video vertical"><video data-src="media/pasta.mp4" poster="media/pasta-poster.webp" muted loop playsinline preload="none"></video></div>
+    <h3>Pasta Boom</h3>
+    <div class="tag mono"><span>Gastronomía · Foto + Reel</span><span>Ver ↗</span></div>
+  </a>
+  <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
+    <div class="bg ph" data-label="Cierre de año"><img src="media/proyecto-2.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Invitados bailando con los brazos arriba en una fiesta de cierre de año 2026"></div>
+    <div class="thumb ph" data-label="Video vertical"><video data-src="media/lau.mp4" poster="media/lau-poster.webp" muted loop playsinline preload="none"></video></div>
+    <h3>Cierre 2026</h3>
+    <div class="tag mono"><span>Evento · Foto + Video</span><span>Ver ↗</span></div>
+  </a>
+  <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
+    <div class="bg ph" data-label="Encuentro de mujeres"><img src="media/proyecto-3.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Vista desde arriba del encuentro de mujeres de Anto Di Puglia, mesa de bebidas y DJ"></div>
+    <div class="thumb ph" data-label="Video vertical"><video data-src="media/anto.mp4" poster="media/anto-poster.webp" muted loop playsinline preload="none"></video></div>
+    <h3>Encuentro</h3>
+    <div class="tag mono"><span>Anto Di Puglia · Evento</span><span>Ver ↗</span></div>
+  </a>
+  <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
+    <div class="bg ph" data-label="Brunch Escuela Devo"><img src="media/proyecto-4.webp" width="1800" height="1012" loading="lazy" decoding="async" alt="Mujeres riendo y aplaudiendo en la mesa del brunch de Escuela Devo"></div>
+    <div class="thumb ph" data-label="Video vertical"><video data-src="media/devo.mp4" poster="media/devo-poster.webp" muted loop playsinline preload="none"></video></div>
+    <h3>Brunch Devo</h3>
+    <div class="tag mono"><span>Escuela Devo · Reels</span><span>Ver ↗</span></div>
+  </a>
+  <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
+    <div class="bg ph" data-label="Voz y Dirección"><img src="media/proyecto-5.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Foto grupal de participantes del taller de oratoria Voz y Dirección"></div>
+    <div class="thumb ph" data-label="Video vertical"><video data-src="media/ney.mp4" poster="media/ney-poster.webp" muted loop playsinline preload="none"></video></div>
+    <h3>Oratoria</h3>
+    <div class="tag mono"><span>MC Oratoria · Taller + curso</span><span>Ver ↗</span></div>
+  </a>
+</section>
+
+<!-- ============ MARCAS ============ -->
+<section class="brands">
+  <h2 class="label mono rv">Marcas y clientes que confiaron</h2>
+  <div class="row" id="row1"><span>Pasta Boom</span><span>Anto Di Puglia</span><span>escuela devo</span><span>MC Oratoria</span><span>GCA</span><span>voz y dirección</span></div>
+  <div class="row rev" id="row2"><span>Plan de Metas</span><span>Escuela Devo</span><span>pasta boom</span><span>Ruta al Logro</span><span>Anto Di Puglia</span><span>oratoria vip</span></div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="stats">
+  <div class="stat rv"><b data-count="5">0</b><span class="mono">Clientes en 2026</span></div>
+  <div class="stat rv"><b data-count="4">0</b><span class="mono">Eventos cubiertos</span></div>
+  <div class="stat rv"><b data-count="19">0</b><span class="mono">Videos de curso producidos</span></div>
+</section>
+</main>
+
+<!-- ============ '04 CONTACTO ============ -->
+<footer class="contact" id="contacto">
+  <span class="mono">'04 — Contacto</span>
+  <h2 class="big rv">hablemos<em>.</em></h2>
+  <a class="cta" href="https://wa.me/5491165914080?text=Hola%20JM%2C%20vi%20tu%20portafolio%20y%20quiero%20cotizar%20contenido" target="_blank" rel="noopener">Cotiza tu contenido <i>↗</i></a>
+  <div class="foot mono">
+    <a href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://wa.me/5491165914080" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <span>© JM ByShoot</span>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Menú
+const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+btn.onclick = () => { const o = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.firstChild.textContent = o ? 'Cerrar ' : 'Menú '; };
+menu.querySelectorAll('a').forEach(a => a.onclick = () => { menu.classList.remove('open'); btn.firstChild.textContent = 'Menú '; });
+
+// Duplicar marcas para el carrusel infinito
+['row1','row2'].forEach(id => { const r = document.getElementById(id); r.innerHTML += r.innerHTML; });
+
+// Aparición + contadores
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  const b = e.target.querySelector('[data-count]');
+  if (b) { const end = +b.dataset.count, t0 = performance.now();
+    const step = t => { const k = Math.min((t - t0) / 1400, 1); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    reduce ? b.textContent = end : requestAnimationFrame(step); }
+  io.unobserve(e.target);
+}), {threshold:.2});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Videos: se cargan y reproducen solo cuando están cerca de la pantalla
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) {
+    if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; }
+    if (!reduce) v.play().catch(() => {});
+  } else if (v.src) v.pause();
+}), {rootMargin:'200px 0px'});
+document.querySelectorAll('video[data-src]').forEach(v => vio.observe(v));
+
+// En celular (sin mouse): la foto toma color cuando está en el centro de la pantalla
+if (matchMedia('(hover: none)').matches) {
+  const co = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('color', e.isIntersecting)), {rootMargin:'-35% 0px -35% 0px'});
+  document.querySelectorAll('.ph').forEach(el => co.observe(el));
+}
+
+// Movimiento con el scroll
+const hero = document.getElementById('heroName');
+const collage = [...document.querySelectorAll('.collage .ph')];
+const svc = document.querySelector('.services'), cards = [...svc.querySelectorAll('.card')], big = svc.querySelector('.big');
+const projs = [...document.querySelectorAll('.proj')];
+
+function frame(){
+  const y = scrollY, vh = innerHeight;
+  hero.style.transform = `scale(${1 + y/vh*0.35}) translateY(${y*0.25}px)`;
+  hero.style.opacity = Math.max(0, 1 - y/(vh*0.9));
+
+  collage.forEach(el => { const r = el.parentElement.getBoundingClientRect(); el.style.transform = `translateY(${-(r.top) * el.dataset.speed}px)`; });
+
+  // Servicios: tarjetas que se apilan sobre la palabra gigante
+  const r = svc.getBoundingClientRect(), total = svc.offsetHeight - vh;
+  const p = Math.min(Math.max(-r.top / total, 0), 1);
+  big.style.transform = `translateX(${(0.5 - p) * 30}vw)`;
+  cards.forEach((c, i) => {
+    const local = Math.min(Math.max(p * cards.length - i, 0), 1);
+    const e = 1 - Math.pow(1 - local, 3);
+    const rot = (1 - e) * 8 * (i % 2 ? -1 : 1) + e * (i - 1.5) * 2.5;
+    c.style.transform = `translate(calc(-50% + ${(i - 1.5) * 1.2}vw), calc(-50% + ${(1 - e) * 110 + i * 1.2}vh)) rotate(${rot}deg)`;
+  });
+
+  // Proyectos: parallax del fondo y del video
+  projs.forEach(pr => { const b = pr.getBoundingClientRect(); const k = b.top / vh;
+    pr.querySelector('.bg').style.transform = `translateY(${k * -6}%) scale(1.08)`;
+    pr.querySelector('.thumb').style.transform = `translateY(${k * -18}vh)`; });
+}
+if (!reduce) { addEventListener('scroll', () => requestAnimationFrame(frame), {passive:true}); addEventListener('resize', frame); frame(); }
+</script>
+</body>
+</html>
