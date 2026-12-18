@@ -7,7 +7,7 @@
 <meta name="description" content="Fotografía, video y contenido UGC para restaurantes, marcas y eventos en Caballito, Buenos Aires. Mirá proyectos reales y cotizá por WhatsApp.">
 <link rel="canonical" href="https://jmbyshoot.github.io/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0d0c0c">
+<meta name="theme-color" content="#121010">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
@@ -68,17 +68,22 @@
 <style>
 /* ====== COLORES (tu marca) ====== */
 :root{
-  --paper:#eeece8;
-  --ink:#0d0c0c;
-  --soft:#6f6a66;
-  --line:#d4d0ca;
-  --accent:#d9a285;
+  --paper:#121010;      /* fondo de la página */
+  --ink:#f4ebe6;        /* texto crema */
+  --soft:#a99690;       /* texto secundario */
+  --line:#2c2422;       /* líneas */
+  --deep:#000000;       /* fondo de menú y contacto */
+  --surface:#1b1716;    /* tarjetas */
+  --accent:#d9a285;     /* oro rosa */
+  --accent-deep:#b87a62;
+  --on-accent:#1b0f0a;  /* texto sobre oro rosa */
   --display:"Bricolage Grotesque",system-ui,sans-serif;
   --mono:"DM Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on-accent)}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
@@ -96,24 +101,24 @@ h2.mono{font-weight:400}
 
 /* ====== MENÚ FLOTANTE (píldoras) ====== */
 .nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50}
-.pill{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:9px 10px 9px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .25s}
+.pill{display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:9px 10px 9px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .25s}
 .pill:hover{transform:translateY(-2px)}
-.pill .dot{width:22px;height:22px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
-.pill .dot i{width:6px;height:6px;border-radius:50%;background:var(--ink);transition:transform .3s}
+.pill .dot{width:22px;height:22px;border-radius:50%;background:var(--on-accent);display:grid;place-items:center}
+.pill .dot i{width:6px;height:6px;border-radius:50%;background:var(--accent);transition:transform .3s}
 .pill:hover .dot i{transform:scale(1.8)}
-.pill.light{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.pill.light{background:var(--deep);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .pill.light .dot{background:var(--ink)}
 .pill.light .dot i{background:var(--accent)}
 
-.menu{position:fixed;inset:0;background:var(--ink);color:var(--paper);z-index:40;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;clip-path:circle(0% at 50% 36px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
-.menu.open{clip-path:circle(150% at 50% 36px)}
-.menu a{font-size:clamp(44px,9vw,120px);font-weight:800;line-height:1;letter-spacing:-.04em;display:flex;gap:18px;align-items:baseline;opacity:.35;transition:opacity .3s,transform .3s}
-.menu a:hover{opacity:1;transform:translateX(12px)}
+.menu{position:fixed;inset:0;background:var(--deep);color:var(--ink);z-index:40;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;clip-path:circle(0% at 50% 36px);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.menu.open{clip-path:circle(150% at 50% 36px);visibility:visible;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s}
+.menu a{font-size:clamp(44px,9vw,120px);font-weight:800;line-height:1;letter-spacing:-.04em;display:flex;gap:18px;align-items:baseline;opacity:.5;transition:opacity .3s,transform .3s}
+.menu a:hover{opacity:1;color:var(--accent);transform:translateX(12px)}
 .menu a span{font-family:var(--mono);font-size:13px;font-weight:400;letter-spacing:.1em}
 
 /* ====== HERO ====== */
 .hero{height:100vh;min-height:620px;position:relative;display:grid;place-items:center;overflow:hidden}
-.hero .portrait{position:absolute;left:50%;bottom:0;width:min(46vw,520px);height:82vh;transform:translateX(-50%);border-radius:0;z-index:1}
+.hero .portrait{position:absolute;left:50%;bottom:72px;width:min(46vw,520px);height:calc(82vh - 72px);transform:translateX(-50%);border-radius:0;z-index:1}
 .hero h1{position:relative;z-index:2;font-size:clamp(64px,15.5vw,250px);font-weight:800;letter-spacing:-.065em;line-height:.85;white-space:nowrap;mix-blend-mode:difference;color:#fff;will-change:transform}
 .hero .meta{position:absolute;z-index:3;bottom:28px;display:flex;justify-content:space-between;width:100%;padding:0 4vw}
 .hero .meta p{max-width:220px;font-size:11px;line-height:1.6}
@@ -131,9 +136,9 @@ section{position:relative}
 .collage .c4{width:28%;aspect-ratio:1;top:70%;left:2%}
 .collage .c5{width:24%;aspect-ratio:3/4;top:78%;left:72%}
 .about .txt{position:sticky;top:18vh;align-self:start}
-.num{font-size:clamp(70px,9vw,140px);font-weight:800;letter-spacing:-.06em;line-height:.9}
+.num{color:var(--accent);font-size:clamp(70px,9vw,140px);font-weight:800;letter-spacing:-.06em;line-height:.9}
 .about h2{font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.02em;margin:18px 0 26px}
-.about p{max-width:420px;color:#2c2927;margin-bottom:14px;font-size:16px}
+.about p{max-width:420px;color:var(--ink);margin-bottom:14px;font-size:16px}
 .about .sig{margin-top:26px;display:flex;gap:26px;color:var(--soft)}
 
 /* ====== '02 SERVICIOS ====== */
@@ -141,10 +146,11 @@ section{position:relative}
 .services .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
 .services .big{font-size:clamp(80px,19vw,320px);font-weight:800;letter-spacing:-.07em;line-height:.8;white-space:nowrap}
 .services .label{position:absolute;top:90px;left:4vw}
-.card{position:absolute;left:50%;top:50%;width:min(640px,88vw);display:grid;grid-template-columns:200px 1fr;gap:22px;padding:16px;background:rgba(238,236,232,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.18);transform:translate(-50%,120vh) rotate(4deg);will-change:transform}
+.card{position:absolute;left:50%;top:50%;width:min(640px,88vw);display:grid;grid-template-columns:200px 1fr;gap:22px;padding:16px;background:rgba(29,25,24,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 48px rgba(0,0,0,.6);transform:translate(-50%,120vh) rotate(4deg);will-change:transform}
 .card .ph{aspect-ratio:9/16}
 .card h3{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:4px 0 10px}
-.card p{font-size:14px;color:#3a3633}
+.card p{font-size:14px;color:var(--soft)}
+.card .mono:first-child{color:var(--accent)}
 .card ul{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
 .card li{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:7px 0;border-bottom:1px solid var(--line)}
 
@@ -154,15 +160,18 @@ section{position:relative}
 .proj{position:relative;height:96vh;margin-bottom:3vh;overflow:hidden;display:grid;place-items:center;cursor:pointer}
 .proj .bg{position:absolute;inset:-8% 0;will-change:transform}
 .proj .thumb{position:absolute;width:min(300px,40vw);aspect-ratio:9/16;left:8vw;top:10vh;z-index:1;will-change:transform}
-.proj h3{position:relative;z-index:2;font-size:clamp(60px,14vw,230px);font-weight:800;letter-spacing:-.065em;line-height:.85;color:#fff;mix-blend-mode:difference;text-transform:uppercase;white-space:nowrap}
+.proj h3{position:relative;z-index:2;font-size:clamp(60px,14vw,230px);font-weight:800;letter-spacing:-.065em;line-height:.85;color:#fff;mix-blend-mode:difference;text-transform:uppercase;text-align:center;padding:0 4vw;text-wrap:balance}
 .proj .tag{position:absolute;z-index:3;bottom:24px;left:4vw;right:4vw;display:flex;justify-content:space-between;color:#fff}
 
 /* ====== MARCAS ====== */
 .brands{padding:16vh 0 10vh;overflow:hidden}
-.brands .label{padding:0 4vw 6vh}
+.brands .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 4vw 6vh}
+.brands .pause{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.brands .pause:hover{border-color:var(--accent);color:var(--accent)}
+.brands.paused .row,.brands:hover .row,.brands:focus-within .row{animation-play-state:paused}
 .row{display:flex;gap:9vw;width:max-content;animation:slide 32s linear infinite;padding:3vh 0}
 .row.rev{animation-direction:reverse;animation-duration:38s}
-.row span{font-size:clamp(26px,3.4vw,48px);font-weight:600;letter-spacing:-.03em;color:#8d8780;white-space:nowrap}
+.row span{font-size:clamp(26px,3.4vw,48px);font-weight:600;letter-spacing:-.03em;color:var(--soft);white-space:nowrap}
 .row span:nth-child(3n){font-family:var(--mono);font-weight:500;font-size:clamp(18px,2.2vw,30px)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
@@ -172,14 +181,14 @@ section{position:relative}
 .stat .mono{color:var(--soft);display:block;margin-top:14px}
 
 /* ====== CONTACTO ====== */
-.contact{background:var(--ink);color:var(--paper);padding:16vh 4vw 6vh;overflow:hidden}
+.contact{background:var(--deep);color:var(--ink);padding:16vh 4vw 6vh;overflow:hidden}
 .contact .big{font-size:clamp(70px,16vw,260px);font-weight:800;letter-spacing:-.07em;line-height:.82;display:block}
 .contact .big em{font-style:normal;color:var(--accent)}
-.cta{display:inline-flex;align-items:center;gap:14px;margin:7vh 0 12vh;background:var(--paper);color:var(--ink);border-radius:999px;padding:16px 16px 16px 28px;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;transition:transform .3s}
+.cta{display:inline-flex;align-items:center;gap:14px;margin:7vh 0 12vh;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:16px 16px 16px 28px;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;transition:transform .3s}
 .cta:hover{transform:scale(1.04)}
-.cta i{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-style:normal}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid #2c2422;padding-top:22px;color:#a99690}
-.foot a:hover{color:var(--paper)}
+.cta i{width:34px;height:34px;border-radius:50%;background:var(--on-accent);color:var(--accent);display:grid;place-items:center;font-style:normal}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:22px;color:var(--soft)}
+.foot a:hover{color:var(--accent)}
 
 /* Aparición al hacer scroll */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -187,7 +196,7 @@ section{position:relative}
 
 /* ====== CELULAR ====== */
 @media (max-width:760px){
-  .hero .portrait{width:78vw;height:68vh}
+  .hero .portrait{width:78vw;height:calc(68vh - 72px);bottom:72px}
   .hero .meta p:nth-child(2){display:none}
   .about{grid-template-columns:1fr;padding-top:12vh}
   .about .txt{position:relative;top:0;order:-1}
@@ -196,11 +205,22 @@ section{position:relative}
   .card h3{font-size:22px}
   .proj{height:70vh}
   .proj .thumb{width:38vw;top:6vh}
+  /* Celular más liviano: sin blur detrás de las tarjetas y sin capas reservadas de más */
+  .card{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .collage .ph,.proj .bg,.proj .thumb{will-change:auto}
+  .proj .bg{transform:scale(1.04)}
   .stats{grid-template-columns:1fr;gap:6vh}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
+  /* Servicios sin movimiento: las tarjetas quedan a la vista, una debajo de otra */
+  .services{height:auto}
+  .services .stick{position:relative;height:auto;overflow:visible;display:block;padding:18vh 4vw 12vh}
+  .services .label{position:static;display:block;margin-bottom:4vh}
+  .services .big{display:block;font-size:clamp(64px,13vw,200px);white-space:normal;margin-bottom:6vh}
+  .card{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:640px;margin:0 auto 4vh}
+  .brands .pause{display:none}
 }
 </style>
 </head>
@@ -208,10 +228,10 @@ section{position:relative}
 
 <!-- ============ MENÚ ============ -->
 <nav class="nav">
-  <button class="pill" id="menuBtn" aria-expanded="false">Menú <span class="dot"><i></i></span></button>
+  <button class="pill" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú <span class="dot"><i></i></span></button>
   <a class="pill light" href="#contacto">Contacto <span class="dot"><i></i></span></a>
 </nav>
-<div class="menu" id="menu">
+<div class="menu" id="menu" inert>
   <a href="#sobre-mi"><span>'01</span>Sobre mí</a>
   <a href="#servicios"><span>'02</span>Servicios</a>
   <a href="#proyectos"><span>'03</span>Proyectos</a>
@@ -236,7 +256,7 @@ section{position:relative}
 <section class="about" id="sobre-mi">
   <div class="collage">
     <div class="ph c1" data-speed=".10" data-label="Foto 1"><img src="media/sobre-1.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Chef de Pasta Boom flambeando una horma de queso"></div>
-    <div class="ph c2" data-speed="-.08" data-label="Foto 2"><img src="media/sobre-2.webp" width="1000" height="666" loading="lazy" decoding="async" alt="Foto grupal en una fiesta de cierre de año"></div>
+    <div class="ph c2" data-speed="-.08" data-label="Foto 2"><img src="media/sobre-cierre.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Invitados cantando y bailando frente a la barra en una fiesta de cierre de año"></div>
     <div class="ph c3" data-speed=".18" data-label="Foto 3"><img src="media/sobre-3.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Oradora con micrófono en el taller Voz y Dirección"></div>
     <div class="ph c4" data-speed="-.05" data-label="Foto 4"><img src="media/detras-camara.webp" width="540" height="960" loading="lazy" decoding="async" alt="Cámara de JM ByShoot en el escritorio de edición, detrás de cámara"></div>
     <div class="ph c5" data-speed=".12" data-label="Foto 5"><img src="media/sobre-5.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Anfitriona hablando al público en un encuentro de mujeres"></div>
@@ -307,13 +327,13 @@ section{position:relative}
     <div class="tag mono"><span>Anto Di Puglia · Evento</span><span>Ver ↗</span></div>
   </a>
   <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
-    <div class="bg ph" data-label="Brunch Escuela Devo"><img src="media/proyecto-4.webp" width="1800" height="1012" loading="lazy" decoding="async" alt="Mujeres riendo y aplaudiendo en la mesa del brunch de Escuela Devo"></div>
+    <div class="bg ph" data-label="Brunch Escuela"><img src="media/proyecto-4.webp" width="1800" height="1012" loading="lazy" decoding="async" alt="Mujeres riendo y aplaudiendo en la mesa del Brunch Escuela"></div>
     <div class="thumb ph" data-label="Video vertical"><video data-src="media/devo.mp4" poster="media/devo-poster.webp" muted loop playsinline preload="none"></video></div>
-    <h3>Brunch Devo</h3>
-    <div class="tag mono"><span>Escuela Devo · Reels</span><span>Ver ↗</span></div>
+    <h3>Brunch Escuela</h3>
+    <div class="tag mono"><span>Brunch Escuela · Reels</span><span>Ver ↗</span></div>
   </a>
   <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
-    <div class="bg ph" data-label="Voz y Dirección"><img src="media/proyecto-5.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Foto grupal de participantes del taller de oratoria Voz y Dirección"></div>
+    <div class="bg ph" data-label="Voz y Dirección"><img src="media/proyecto-5.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Oradora con micrófono frente al público en el taller de oratoria Voz y Dirección"></div>
     <div class="thumb ph" data-label="Video vertical"><video data-src="media/ney.mp4" poster="media/ney-poster.webp" muted loop playsinline preload="none"></video></div>
     <h3>Oratoria</h3>
     <div class="tag mono"><span>MC Oratoria · Taller + curso</span><span>Ver ↗</span></div>
@@ -322,9 +342,9 @@ section{position:relative}
 
 <!-- ============ MARCAS ============ -->
 <section class="brands">
-  <h2 class="label mono rv">Marcas y clientes que confiaron</h2>
-  <div class="row" id="row1"><span>Pasta Boom</span><span>Anto Di Puglia</span><span>escuela devo</span><span>MC Oratoria</span><span>GCA</span><span>voz y dirección</span></div>
-  <div class="row rev" id="row2"><span>Plan de Metas</span><span>Escuela Devo</span><span>pasta boom</span><span>Ruta al Logro</span><span>Anto Di Puglia</span><span>oratoria vip</span></div>
+  <div class="top"><h2 class="label mono rv">Marcas y clientes que confiaron</h2><button class="pause mono" id="pauseBtn" aria-pressed="false">Pausar</button></div>
+  <div class="row" id="row1"><span>Pasta Boom</span><span>Anto Di Puglia</span><span>brunch escuela</span><span>MC Oratoria</span><span>GCA</span><span>voz y dirección</span></div>
+  <div class="row rev" id="row2"><span>Plan de Metas</span><span>Brunch Escuela</span><span>pasta boom</span><span>Ruta al Logro</span><span>Anto Di Puglia</span><span>oratoria vip</span></div>
 </section>
 
 <!-- ============ NÚMEROS ============ -->
@@ -352,8 +372,18 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Menú
 const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
-btn.onclick = () => { const o = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.firstChild.textContent = o ? 'Cerrar ' : 'Menú '; };
-menu.querySelectorAll('a').forEach(a => a.onclick = () => { menu.classList.remove('open'); btn.firstChild.textContent = 'Menú '; });
+function setMenu(o, volverAlBoton) {
+  menu.classList.toggle('open', o); menu.inert = !o;
+  btn.setAttribute('aria-expanded', o); btn.firstChild.textContent = o ? 'Cerrar ' : 'Menú ';
+  if (o) menu.querySelector('a').focus(); else if (volverAlBoton) btn.focus();
+}
+btn.onclick = () => setMenu(!menu.classList.contains('open'));
+menu.querySelectorAll('a').forEach(a => a.onclick = () => setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false, true); });
+
+// Pausar el carrusel de marcas
+const brands = document.querySelector('.brands'), pauseBtn = document.getElementById('pauseBtn');
+pauseBtn.onclick = () => { const p = brands.classList.toggle('paused'); pauseBtn.setAttribute('aria-pressed', p); pauseBtn.textContent = p ? 'Reanudar' : 'Pausar'; };
 
 // Duplicar marcas para el carrusel infinito
 ['row1','row2'].forEach(id => { const r = document.getElementById(id); r.innerHTML += r.innerHTML; });
@@ -392,30 +422,56 @@ const collage = [...document.querySelectorAll('.collage .ph')];
 const svc = document.querySelector('.services'), cards = [...svc.querySelectorAll('.card')], big = svc.querySelector('.big');
 const projs = [...document.querySelectorAll('.proj')];
 
-function frame(){
-  const y = scrollY, vh = innerHeight;
-  hero.style.transform = `scale(${1 + y/vh*0.35}) translateY(${y*0.25}px)`;
-  hero.style.opacity = Math.max(0, 1 - y/(vh*0.9));
+// En celular se apaga el parallax de fotos y proyectos: es lo que más trababa el scroll
+const lite = matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches;
+const projParts = projs.map(pr => [pr, pr.querySelector('.bg'), pr.querySelector('.thumb')]);
+const near = (top, h, vh) => top < vh * 1.5 && top + h > -vh * 0.5;
+let svcTop = 0, svcH = 0;
+const measure = () => { svcTop = svc.getBoundingClientRect().top + scrollY; svcH = svc.offsetHeight; };
 
-  collage.forEach(el => { const r = el.parentElement.getBoundingClientRect(); el.style.transform = `translateY(${-(r.top) * el.dataset.speed}px)`; });
+function frame(){
+  ticking = false;
+  const y = scrollY, vh = innerHeight;
+
+  // 1) Primero se leen todas las medidas...
+  const heroOn = y < vh * 1.2;
+  const collageTop = lite ? null : collage[0].parentElement.getBoundingClientRect();
+  const projRects = lite ? null : projParts.map(([pr]) => pr.getBoundingClientRect());
+  const total = svcH - vh, svcRel = svcTop - y;
+
+  // 2) ...y después se escribe todo junto (así el navegador calcula una sola vez por cuadro)
+  if (heroOn) {
+    hero.style.transform = `scale(${1 + y/vh*0.35}) translateY(${y*0.25}px)`;
+    hero.style.opacity = Math.max(0, 1 - y/(vh*0.9));
+  }
+  if (collageTop && near(collageTop.top, collageTop.height, vh))
+    collage.forEach(el => { el.style.transform = `translateY(${-(collageTop.top) * el.dataset.speed}px)`; });
 
   // Servicios: tarjetas que se apilan sobre la palabra gigante
-  const r = svc.getBoundingClientRect(), total = svc.offsetHeight - vh;
-  const p = Math.min(Math.max(-r.top / total, 0), 1);
-  big.style.transform = `translateX(${(0.5 - p) * 30}vw)`;
-  cards.forEach((c, i) => {
-    const local = Math.min(Math.max(p * cards.length - i, 0), 1);
-    const e = 1 - Math.pow(1 - local, 3);
-    const rot = (1 - e) * 8 * (i % 2 ? -1 : 1) + e * (i - 1.5) * 2.5;
-    c.style.transform = `translate(calc(-50% + ${(i - 1.5) * 1.2}vw), calc(-50% + ${(1 - e) * 110 + i * 1.2}vh)) rotate(${rot}deg)`;
-  });
+  if (svcRel < vh && svcRel + svcH > 0) {
+    const p = Math.min(Math.max(-svcRel / total, 0), 1);
+    big.style.transform = `translateX(${(0.5 - p) * 30}vw)`;
+    cards.forEach((c, i) => {
+      const local = Math.min(Math.max(p * cards.length - i, 0), 1);
+      const e = 1 - Math.pow(1 - local, 3);
+      const rot = (1 - e) * 8 * (i % 2 ? -1 : 1) + e * (i - 1.5) * 2.5;
+      c.style.transform = `translate(calc(-50% + ${(i - 1.5) * 1.2}vw), calc(-50% + ${(1 - e) * 110 + i * 1.2}vh)) rotate(${rot}deg)`;
+    });
+  }
 
-  // Proyectos: parallax del fondo y del video
-  projs.forEach(pr => { const b = pr.getBoundingClientRect(); const k = b.top / vh;
-    pr.querySelector('.bg').style.transform = `translateY(${k * -6}%) scale(1.08)`;
-    pr.querySelector('.thumb').style.transform = `translateY(${k * -18}vh)`; });
+  // Proyectos: parallax del fondo y del video (solo en computadora)
+  if (projRects) projParts.forEach(([, bg, thumb], i) => { const b = projRects[i]; if (!near(b.top, b.height, vh)) return; const k = b.top / vh;
+    bg.style.transform = `translateY(${k * -6}%) scale(1.08)`;
+    thumb.style.transform = `translateY(${k * -18}vh)`; });
 }
-if (!reduce) { addEventListener('scroll', () => requestAnimationFrame(frame), {passive:true}); addEventListener('resize', frame); frame(); }
+let ticking = false;
+if (!reduce) {
+  measure();
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive:true});
+  addEventListener('resize', () => { measure(); frame(); });
+  addEventListener('load', () => { measure(); frame(); });
+  frame();
+}
 </script>
 </body>
 </html>
