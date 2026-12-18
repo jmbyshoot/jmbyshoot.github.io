@@ -159,9 +159,7 @@ section{position:relative}
 .work .head h2{font-size:clamp(44px,6vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9}
 .work .head p{max-width:300px;color:var(--soft);font-size:15px}
 .proj{position:relative;height:96vh;margin-bottom:3vh;overflow:hidden;display:grid;place-items:center;cursor:pointer}
-.proj .bg{position:absolute;inset:-8% 0;will-change:transform}
-/* Foto de Brunch Escuela: el original mide 1800x1012, el marco no la estira por encima de eso */
-.proj.p-corto .bg{inset:-3% 0}
+.proj .bg{position:absolute;inset:-8% 0}
 .proj .thumb{position:absolute;width:min(300px,40vw);aspect-ratio:9/16;left:8vw;top:10vh;z-index:1;will-change:transform}
 .proj h3{position:relative;z-index:2;font-size:clamp(60px,14vw,230px);font-weight:800;letter-spacing:-.065em;line-height:.85;color:#fff;mix-blend-mode:difference;text-transform:uppercase;text-align:center;padding:0 4vw;text-wrap:balance}
 .proj .tag{position:absolute;z-index:3;bottom:24px;left:4vw;right:4vw;display:flex;justify-content:space-between;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
@@ -335,31 +333,31 @@ section{position:relative}
   <div class="head"><h2 class="rv">Proyectos</h2><p class="rv" style="--d:80ms">Cinco trabajos de 2026: gastronomía, eventos y formación. Cada uno con fotos y un video vertical.</p></div>
 
   <a class="proj" href="https://www.instagram.com/p/DgbNwepor00/" target="_blank" rel="noopener" aria-label="Ver el reel de Pasta Boom en Instagram">
-    <div class="bg ph" data-label="Pasta Boom"><img src="media/proyecto-1-1920.webp" srcset="media/proyecto-1-1280.webp 1280w, media/proyecto-1-1920.webp 1920w, media/proyecto-1-2880.webp 2880w, media/proyecto-1-3600.webp 3600w" sizes="(max-width:760px) 92vw, 108vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Sándwich con papas fritas de Pasta Boom sobre mesa amarilla, fotografía gastronómica"></div>
+    <div class="bg ph" data-label="Pasta Boom"><img src="media/proyecto-1-1920.webp" srcset="media/proyecto-1-1280.webp 1280w, media/proyecto-1-1920.webp 1920w, media/proyecto-1-2880.webp 2880w, media/proyecto-1-3600.webp 3600w" sizes="(max-width:760px) 92vw, max(100vw, 168vh)" width="1920" height="1280" loading="lazy" decoding="async" alt="Sándwich con papas fritas de Pasta Boom sobre mesa amarilla, fotografía gastronómica"></div>
     <div class="thumb ph" data-label="Video vertical"><video data-src="media/pasta.mp4" poster="media/pasta-poster.webp" muted loop playsinline preload="none"></video></div>
     <h3>Pasta Boom</h3>
     <div class="tag mono"><span>Gastronomía · Foto + Reel</span><span>Ver ↗</span></div>
   </a>
   <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
-    <div class="bg ph" data-label="Cierre de año"><img src="media/proyecto-2-1920.webp" srcset="media/proyecto-2-1280.webp 1280w, media/proyecto-2-1920.webp 1920w, media/proyecto-2-2880.webp 2880w, media/proyecto-2-3600.webp 3600w" sizes="(max-width:760px) 92vw, 108vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Invitados bailando con los brazos arriba en una fiesta de cierre de año 2026"></div>
+    <div class="bg ph" data-label="Cierre de año"><img src="media/proyecto-2-1920.webp" srcset="media/proyecto-2-1280.webp 1280w, media/proyecto-2-1920.webp 1920w, media/proyecto-2-2880.webp 2880w, media/proyecto-2-3600.webp 3600w" sizes="(max-width:760px) 92vw, max(100vw, 168vh)" width="1920" height="1280" loading="lazy" decoding="async" alt="Invitados bailando con los brazos arriba en una fiesta de cierre de año 2026"></div>
     <div class="thumb ph" data-label="Video vertical"><video data-src="media/lau.mp4" poster="media/lau-poster.webp" muted loop playsinline preload="none"></video></div>
     <h3>Cierre 2026</h3>
     <div class="tag mono"><span>Evento · Foto + Video</span><span>Ver ↗</span></div>
   </a>
   <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
-    <div class="bg ph" data-label="Encuentro de mujeres"><img src="media/proyecto-3-1920.webp" srcset="media/proyecto-3-1280.webp 1280w, media/proyecto-3-1920.webp 1920w, media/proyecto-3-2880.webp 2880w, media/proyecto-3-3600.webp 3600w" sizes="(max-width:760px) 92vw, 108vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Vista desde arriba del encuentro de mujeres de Anto Di Puglia, mesa de bebidas y DJ"></div>
+    <div class="bg ph" data-label="Encuentro de mujeres"><img src="media/proyecto-3-1920.webp" srcset="media/proyecto-3-1280.webp 1280w, media/proyecto-3-1920.webp 1920w, media/proyecto-3-2880.webp 2880w, media/proyecto-3-3600.webp 3600w" sizes="(max-width:760px) 92vw, max(100vw, 168vh)" width="1920" height="1280" loading="lazy" decoding="async" alt="Vista desde arriba del encuentro de mujeres de Anto Di Puglia, mesa de bebidas y DJ"></div>
     <div class="thumb ph" data-label="Video vertical"><video data-src="media/anto.mp4" poster="media/anto-poster.webp" muted loop playsinline preload="none"></video></div>
     <h3>Encuentro</h3>
     <div class="tag mono"><span>Anto Di Puglia · Evento</span><span>Ver ↗</span></div>
   </a>
-  <a class="proj p-corto" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
+  <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
     <div class="bg ph" data-label="Brunch Escuela"><img src="media/proyecto-4.webp" width="1800" height="1012" loading="lazy" decoding="async" alt="Mujeres riendo y aplaudiendo en la mesa del Brunch Escuela"></div>
     <div class="thumb ph" data-label="Video vertical"><video data-src="media/devo.mp4" poster="media/devo-poster.webp" muted loop playsinline preload="none"></video></div>
     <h3>Brunch Escuela</h3>
     <div class="tag mono"><span>Brunch Escuela · Reels</span><span>Ver ↗</span></div>
   </a>
   <a class="proj" href="https://www.instagram.com/jm_byshoot/" target="_blank" rel="noopener">
-    <div class="bg ph" data-label="Voz y Dirección"><img src="media/proyecto-5-1920.webp" srcset="media/proyecto-5-1280.webp 1280w, media/proyecto-5-1920.webp 1920w, media/proyecto-5-2880.webp 2880w, media/proyecto-5-3600.webp 3600w" sizes="(max-width:760px) 92vw, 108vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Oradora con micrófono frente al público en el taller de oratoria Voz y Dirección"></div>
+    <div class="bg ph" data-label="Voz y Dirección"><img src="media/proyecto-5-1920.webp" srcset="media/proyecto-5-1280.webp 1280w, media/proyecto-5-1920.webp 1920w, media/proyecto-5-2880.webp 2880w, media/proyecto-5-3600.webp 3600w" sizes="(max-width:760px) 92vw, max(100vw, 168vh)" width="1920" height="1280" loading="lazy" decoding="async" alt="Oradora con micrófono frente al público en el taller de oratoria Voz y Dirección"></div>
     <div class="thumb ph" data-label="Video vertical"><video data-src="media/ney.mp4" poster="media/ney-poster.webp" muted loop playsinline preload="none"></video></div>
     <h3>Oratoria</h3>
     <div class="tag mono"><span>MC Oratoria · Taller + curso</span><span>Ver ↗</span></div>
@@ -503,8 +501,9 @@ function frame(){
   }
 
   // Proyectos: parallax del fondo y del video (solo en computadora)
-  if (projRects) projParts.forEach(([, bg, thumb], i) => { const b = projRects[i]; if (!near(b.top, b.height, vh)) return; const k = b.top / vh;
-    bg.style.transform = `translateY(${k * -6}%) scale(1.08)`;
+  // Solo se desplaza (sin agrandar) y en píxeles enteros: así la foto se dibuja a su resolución real
+  if (projRects) projParts.forEach(([, bg, thumb], i) => { const b = projRects[i]; if (!near(b.top, b.height, vh)) return; const k = Math.max(-1, Math.min(1, b.top / vh));
+    bg.style.transform = `translate3d(0,${Math.round(k * -0.06 * b.height)}px,0)`;
     thumb.style.transform = `translateY(${k * -18}vh)`; });
 }
 let ticking = false;
